@@ -1,0 +1,6 @@
+rich
+PyYAML
+textual
+build
+setuptools
+wheel

@@ -1,0 +1,96 @@
+Agent802 Crawler: Intelligent Workspace Management
+
+1. Project Overview
+Agent802 Crawler is a sophisticated, Python-based file management and organization tool designed for developers and power users. It automates the chaotic process of maintaining a clean workspace by intelligently categorizing files, detecting duplicates, and providing deep insights into directory structures.
+
+Unlike simple scripts, Agent802 Crawler offers a robust Textual User Interface (TUI) for interactive management, alongside a powerful Command Line Interface (CLI) for automation workflows. It is built to be safe, reversible, and highly configurable.
+
+1. Key Features
+Intelligent Organization
+Automatically scans a target directory and sorts files into semantic categories based on configurable rules.
+
+Smart Categorization: Moves files into src, docs, assets, tests, etc.
+Language Detection: Identifies and groups source code (Python, C++, Java, Rust, etc.).
+Safety: Automatically ignores critical development folders (.git, .venv, node_modules, __pycache__) and distinct configuration files (Dockerfile,
+pyproject.toml
+).
+Interactive TUI (Terminal UI)
+A full-featured file manager running entirely in your terminal.
+
+Keyboard Navigation: Browse files efficiently without a mouse.
+Integrated Actions: Move, delete, and zip files/folders directly from the interface.
+Duplicate Manager: visual interface to review and clean up duplicate files.
+Smart Deduplication
+Advanced algorithms to reclaim disk space.
+
+Exact Matching: Identifies files with identical binary content.
+Fuzzy Matching: finds text files that are "mostly" the same (useful for draft versions).
+Grouped Review: Review duplicates in groups before deletion.
+Safety & Reversibility
+Undo Logic: Every organization command can be reversed/undone via cli.py reverse.
+Archive System: Safely archive entire workspaces into zip files before major changes.
+Non-Destructive: Default policies prefer renaming over overwriting (e.g., file_1.txt).
+Reporting & Analytics
+Workspace Reports: Generates detailed Markdown reports (workspace_report.md) summarizing file counts, sizes, and types.
+Tree Visualization: Renders beautiful directory trees to visualize depth and complexity.
+Developer Utilities (
+prept.py
+)
+Environment Prep: Instantly sets up dev environments based on project detection (e.g., detects CMakeLists.txt -> sets up C++ build).
+3. Configuration (
+802.yaml
+)
+The system is driven by a central YAML configuration file, allowing full customization of behavior.
+
+Example Structure:
+
+rules:
+  src:
+    extensions: [.py, .js, .rs, .go]
+  assets:
+    extensions: [.png, .jpg, .svg]
+  tests:
+    name_contains: [test_, _test]
+ignore_folders: [.git, .venv, node_modules]
+ignore_files: [.env, requirements.txt]
+Users can modify this file directly or use the CLI config tools to add/remove rules on the fly.
+
+1. Architecture
+The project is modularized for maintainability and testing:
+
+Module Description
+cli.py
+Central entry point handling argument parsing and command dispatch.
+tui_app.py
+The Textual-based TUI application logic and widget definitions.
+workspacest.py
+Core logic for workspace scanning, reporting, and high-level orchestration.
+filest.py
+Low-level file operations, hashing, and deduplication logic.
+directoriest.py
+Directory manipulation and safety checks.
+config_loader.py
+Handles parsing and validation of
+802.yaml
+.
+5. Usage Guide
+Installation
+pip install rich textual pyyaml
+Common Commands
+Command Description
+python cli.py scan Visualize the current directory structure.
+python cli.py organize Sort files into configured categories.
+python cli.py reverse Undo the last organization (restore files to root).
+python cli.py tui Launch the interactive Terminal User Interface.
+python cli.py report Generate a workspace_report.md.
+python cli.py duplicates Find and list duplicate files.
+TUI Controls
+q: Quit
+d: Delete selected item
+m: Move/Rename item
+z: Zip selected folder
+D: Open Duplicate Finder
+6. Ideal For
+Developers: Keep project roots clean by auto-sorting loose scripts and assets.
+Data Hoarders: Identify and remove thousands of duplicate files.
+Maintainers: Quickly analyze and report on a new repo's structure.

@@ -1,0 +1,156 @@
+version: 1.0
+
+root_structure:
+  - src
+  - tests
+  - docs
+  - data
+  - assets
+  - configs
+  - scripts
+  - builds
+  - logs
+  - temp
+  - archive
+
+rules:
+  src:
+    extensions:
+      - .py
+      - .js
+      - .ts
+      - .java
+      - .cpp
+      - .c
+      - .rs
+      - .go
+      - .cs
+      - .php
+      - .rb
+
+  tests:
+    extensions:
+      - .spec.js
+      - .test.js
+      - .spec.ts
+      - .test.ts
+    name_contains:
+      - test_
+      - _test
+      - spec
+
+  docs:
+    extensions:
+      - .md
+      - .txt
+      - .pdf
+      - .rst
+
+  data:
+    extensions:
+      - .csv
+      - .tsv
+      - .jsonl
+      - .parquet
+      - .db
+      - .sqlite
+
+  assets:
+    extensions:
+      - .png
+      - .jpg
+      - .jpeg
+      - .gif
+      - .svg
+      - .mp3
+      - .wav
+      - .ogg
+      - .mp4
+      - .webm
+
+  configs:
+    extensions:
+      - .json
+      - .yml
+      - .yaml
+      - .toml
+      - .ini
+      - .env
+
+  scripts:
+    extensions:
+      - .sh
+      - .ps1
+      - .bat
+
+  builds:
+    extensions:
+      - .exe
+      - .dll
+      - .so
+      - .bin
+      - .whl
+      - .jar
+
+  logs:
+    extensions:
+      - .log
+
+  temp:
+    name_contains:
+      - temp
+      - tmp
+      - backup
+      - old
+      - final
+      - draft
+      - copy
+
+  archive:
+    extensions:
+      - .zip
+      - .tar
+      - .gz
+      - .7z
+
+ignore_folders:
+  - .git
+  - .vscode
+  - .idea
+  - .venv
+  - __pycache__
+  - node_modules
+  - dist
+  - build
+  - target
+  - coverage
+  - .pytest_cache
+  - .mypy_cache
+  - .tox
+  - .DS_Store
+
+ignore_files:
+  - .env
+  - .gitignore
+  - requirements.txt
+  - pyproject.toml
+  - 802.yaml
+  - Dockerfile
+  - docker-compose.yml
+  - cli.py
+  - config_loader.py
+  - directoriest.py
+  - filest.py
+  - prept.py
+  - tui_app.py
+  - workspacest.py
+  - run_tests.py
+
+collision_policy:
+  rename: true
+  pattern: "{name}_{n}{ext}"
+
+entropy:
+  stale_days: 120
+  warn_if_files: 50
+  warn_if_folders: 10

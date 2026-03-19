@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = [
+    "cli",
+    "workspacest",
+    "directoriest",
+    "filest",
+    "config_loader",
+    "tui_app",
+]
+
+[project]
+name = "crawler"
+version = "0.1.0"
+description = "A powerful, intelligent file crawler and organizer tool."
+readme = "README.md"
+authors = [{ name = "Aryel" }]
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = ["rich", "PyYAML", "textual"]
+requires-python = ">=3.8"
+
+[project.scripts]
+crawler = "cli:main"
